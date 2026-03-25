@@ -1,0 +1,20 @@
+# Interim report: HR policy QA (LLM, prompt engineering, RAG data prep)
+torch>=2.0.0
+transformers>=4.36.0
+accelerate>=0.25.0
+sentence-transformers>=2.2.2
+langchain>=0.2.14
+langchain-community>=0.2.12
+langchain-text-splitters>=0.2.4
+chromadb>=0.4.22
+pypdf>=4.0.0
+
+# Optional: better LLM answers if API key is set (OPENAI_API_KEY)
+# openai>=1.0.0
+
+# PDF / HTML export of notebook
+nbconvert>=7.16.0
+jupyter>=1.0.0
+
+# Standalone interim report PDF (scripts/generate_interim_report_pdf.py)
+fpdf2>=2.7.0
