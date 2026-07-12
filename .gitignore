@@ -81,6 +81,9 @@ target/
 # Local Chroma DB (RAG interim / final notebooks)
 chroma_hr_handbook/
 
+# Generated report assets (PNGs)
+reports/assets/
+
 # IPython
 profile_default/
 ipython_config.py

@@ -22,3 +22,7 @@ fpdf2>=2.7.0
 
 # Final report Word document
 python-docx>=1.1.0
+
+# Business report figures (DOCX generator)
+matplotlib>=3.7.0
+beautifulsoup4>=4.12.0

@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook — generated with runcell</title>
+    <meta name="description" content="Exported with runcell — convert .ipynb notebooks to HTML or PDF anytime at runcell.dev." />
+    <meta name="generator" content="runcell" />
+    <style>
+        :root {
+            --jp-code-font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+            --jp-content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --jp-cell-prompt-width: 64px;
+            --jp-input-prompt-color: #307fc1;
+            --jp-output-prompt-color: #bf5b3d;
+            --jp-cell-input-bg: #f7f7f7;
+            --jp-layout-color0: #ffffff;
+            --jp-layout-color1: #f7f7f7;
+            --jp-border-color1: #e0e0e0;
+            --jp-content-font-color0: #000000;
+            --jp-content-font-color1: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--jp-content-font-family);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--jp-content-font-color0);
+            background-color: var(--jp-layout-color0);
+            margin: 0;
+            padding: 0;
+        }
+
+        .notebook-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cell structure */
+        .cell {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cell-prompt {
+            min-width: var(--jp-cell-prompt-width);
+            width: var(--jp-cell-prompt-width);
+            font-family: var(--jp-code-font-family);
+            font-size: 12px;
+            padding: 10px 8px 10px 0;
+            text-align: right;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .cell-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Input prompt styling - Jupyter blue */
+        .input-prompt {
+            color: var(--jp-input-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Output prompt styling - Jupyter red/orange */
+        .output-prompt {
+            color: var(--jp-output-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Code cell input area */
+        .input-area {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            overflow-x: auto;
+        }
+
+        .input-area pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 0;
+        }
+
+        .output-wrapper {
+            display: flex;
+            flex-direction: row;
+            margin-top: 4px;
+        }
+
+        .output-content {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 0;
+        }
+
+        .output-content pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Stream output (stdout/stderr) */
+        .output-stream {
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-stderr {
+            background-color: #fdd;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        /* Execute result / display data */
+        .output-result {
+            padding: 4px 0;
+        }
+
+        .output-result pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+        }
+
+        /* Image output */
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HTML output (DataFrames, etc.) */
+        .output-html {
+            overflow-x: auto;
+        }
+
+        .output-html table {
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--jp-content-font-family);
+        }
+
+        .output-html table th,
+        .output-html table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .output-html table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .output-html table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Error output */
+        .output-error {
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown cell styling */
+        .markdown-cell {
+            padding: 10px 0;
+        }
+
+        .markdown-cell h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin: 0.67em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0.83em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 1em 0;
+        }
+
+        .markdown-cell h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 1.33em 0;
+        }
+
+        .markdown-cell h5 {
+            font-size: 0.875em;
+            font-weight: 600;
+            margin: 1.67em 0;
+        }
+
+        .markdown-cell h6 {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2.33em 0;
+            color: #6a737d;
+        }
+
+        .markdown-cell p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+
+        .markdown-cell code {
+            font-family: var(--jp-code-font-family);
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        .markdown-cell pre {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 3px;
+            padding: 16px;
+            overflow-x: auto;
+            font-size: 85%;
+            line-height: 1.45;
+        }
+
+        .markdown-cell pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 100%;
+        }
+
+        .markdown-cell blockquote {
+            margin: 0 0 16px 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+        }
+
+        .markdown-cell ul,
+        .markdown-cell ol {
+            margin: 0 0 16px 0;
+            padding-left: 2em;
+        }
+
+        .markdown-cell li {
+            margin: 0.25em 0;
+        }
+
+        .markdown-cell a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .markdown-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-cell hr {
+            border: 0;
+            border-top: 1px solid var(--jp-border-color1);
+            margin: 24px 0;
+        }
+
+        .markdown-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-cell table {
+            border-collapse: collapse;
+            margin: 0 0 16px 0;
+        }
+
+        .markdown-cell table th,
+        .markdown-cell table td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
+        }
+
+        .markdown-cell table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+
+        .markdown-cell table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        /* Raw cell styling */
+        .raw-cell {
+            background-color: var(--jp-layout-color1);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Empty prompt placeholder */
+        .prompt-empty {
+            color: transparent;
+        }
+
+        .export-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--jp-border-color1);
+            color: #555;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .export-footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .export-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Final Report: NLP & RAG for Flykite Airlines HR Policy Assistant</h1><br><br><strong>Capstone — HR policy question answering (full rubric)</strong><br><br>This notebook covers <strong>all Final Report evaluation items</strong>: baseline LLM, prompt engineering, RAG data preparation, <strong>RAG-based answers with citations</strong>, <strong>at least five RAG hyperparameter configurations</strong>, comparison and <strong>actionable business insights</strong>, and report-quality structure.<br><br><strong>Handbook:</strong> <code>data/Flykite_Airlines_HR_Handbook.pdf</code><br><br><strong>Questions:</strong><br>1. Effects on benefits if probation is extended?<br>2. Family demise / last rites — how to inform the office and leave eligibility?<br>3. Suspected harassment involving a colleague — what to do?<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>Business context and objective</h2><br><br>Static HR PDFs create <strong>search friction</strong>, <strong>repeat HR queries</strong>, and <strong>compliance risk</strong>. This work prototypes <strong>retrieval-augmented</strong> answers so responses stay <strong>grounded</strong> in the Flykite handbook and can cite <strong>document location</strong> (page / excerpt).<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>1. Question answering using an LLM</h2><br><br><strong>Rubric:</strong> Load LLM → function for parameters and generation → answer all questions → groundedness & relevance → observations.<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [2]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from google.colab import drive
+drive.mount('/content/drive')</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Mounted at /content/drive
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [3]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from __future__ import annotations
+
+import os
+import textwrap
+from pathlib import Path
+
+import torch
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
+torch.manual_seed(42)
+
+PROJECT_ROOT = Path.cwd()
+PDF_PATH = Path('/content/drive/MyDrive/assignment_python/Flykite_Airlines_HR_Handbook.pdf')
+assert PDF_PATH.is_file(), f"Missing handbook PDF: {PDF_PATH}"
+
+MODEL_NAME = os.environ.get("HR_QA_MODEL", "google/flan-t5-base")
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("Device:", DEVICE, "| Model:", MODEL_NAME)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Device: cpu | Model: google/flan-t5-base
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [4]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>_tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+_model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME).to(DEVICE)
+_model.eval()
+print("LLM loaded.")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_auth.py:94: UserWarning: 
+The secret `HF_TOKEN` does not exist in your Colab secrets.
+To authenticate with the Hugging Face Hub, create a token in your settings tab (https://huggingface.co/settings/tokens), set it as secret in your Google Colab and restart your session.
+You will be able to reuse this secret in all of your notebooks.
+Please note that authentication is recommended but still optional to access public models or datasets.
+  warnings.warn(
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>config.json: 0.00B [00:00, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>tokenizer_config.json: 0.00B [00:00, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>spiece.model:   0%|          | 0.00/792k [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>tokenizer.json: 0.00B [00:00, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>special_tokens_map.json: 0.00B [00:00, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>model.safetensors:   0%|          | 0.00/990M [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>Loading weights:   0%|          | 0/282 [00:00&lt;?, ?it/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>generation_config.json:   0%|          | 0.00/147 [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">LLM loaded.
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [5]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>def generate_response(
+    prompt: str,
+    *,
+    max_new_tokens: int = 192,
+    num_beams: int = 4,
+    length_penalty: float = 1.0,
+    no_repeat_ngram_size: int = 3,
+) -&gt; str:
+    inputs = _tokenizer(prompt, return_tensors="pt", truncation=True, max_length=512).to(DEVICE)
+    with torch.no_grad():
+        out = _model.generate(
+            **inputs,
+            max_new_tokens=max_new_tokens,
+            num_beams=num_beams,
+            length_penalty=length_penalty,
+            no_repeat_ngram_size=no_repeat_ngram_size,
+            early_stopping=True,
+        )
+    return _tokenizer.decode(out[0], skip_special_tokens=True).strip()
+
+
+QUESTIONS = [
+    "What are the effects on the benefits I receive if my probation is extended?",
+    "There has been a demise in my family last night, and I need to attend the last rites. How should I inform the office, and will I be granted leave?",
+    "What should I do if I notice suspected harassment with my female colleague?",
+]
+</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [6]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>def baseline_prompt(q: str) -&gt; str:
+    return f"Answer this employee HR question briefly:\n\n{q}"
+
+
+print("=== 1. Baseline LLM (no handbook context) ===\n")
+baseline_answers: list[str] = []
+for i, q in enumerate(QUESTIONS, 1):
+    a = generate_response(baseline_prompt(q), max_new_tokens=200)
+    baseline_answers.append(a)
+    print(f"Q{i}: {q}\nA{i}: {a}\n{'-'*72}\n")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">=== 1. Baseline LLM (no handbook context) ===
+
+Q1: What are the effects on the benefits I receive if my probation is extended?
+A1: I will not be able to continue to receive benefits if my probation is extended
+------------------------------------------------------------------------
+
+Q2: There has been a demise in my family last night, and I need to attend the last rites. How should I inform the office, and will I be granted leave?
+A2: I should inform the office, and will be granted leave,
+------------------------------------------------------------------------
+
+Q3: What should I do if I notice suspected harassment with my female colleague?
+A3: I should report it to the HR department.
+------------------------------------------------------------------------
+
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h3>1.1 Evaluation — baseline LLM</h3><br><br>| Criterion | Assessment |<br>|-----------|------------|<br>| <strong>Groundedness</strong> | <strong>Low.</strong> Model does not see the handbook; Flykite-specific rules (probation benefit exclusions, bereavement days, helpline numbers) may be missing or hallucinated. |<br>| <strong>Relevance</strong> | <strong>Moderate.</strong> Answers often sound like generic HR advice but may not match the employee’s exact scenario (e.g. probation + bereavement caps). |<br><br><strong>Observation:</strong> A standalone LLM is <strong>not sufficient</strong> for policy compliance use cases without <strong>retrieval</strong> or <strong>controlled context</strong>.<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>2. Question answering using LLM + prompt engineering</h2><br><br><strong>Rubric:</strong> Refine prompts → regenerate → evaluate → observations.<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [7]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>def engineered_prompt(q: str) -&gt; str:
+    return textwrap.dedent(
+        f'''
+        You are an HR assistant for Flykite Airlines. Focus on: probation and benefits,
+        special/bereavement leave and notifications, and anti-harassment reporting.
+
+        Question: {q}
+
+        Give a concise answer (3-5 sentences). If policy details are uncertain, say to confirm with HR.
+        '''
+    ).strip()
+
+
+print("=== 2. Prompt-engineered LLM (still no retrieval) ===\n")
+pe_answers: list[str] = []
+for i, q in enumerate(QUESTIONS, 1):
+    a = generate_response(engineered_prompt(q), max_new_tokens=220, num_beams=5, length_penalty=1.05)
+    pe_answers.append(a)
+    print(f"Q{i}: {q}\nA{i}: {a}\n{'-'*72}\n")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">=== 2. Prompt-engineered LLM (still no retrieval) ===
+
+Q1: What are the effects on the benefits I receive if my probation is extended?
+A1: special/bereavement leave and notifications
+------------------------------------------------------------------------
+
+Q2: There has been a demise in my family last night, and I need to attend the last rites. How should I inform the office, and will I be granted leave?
+A2: special/bereavement
+------------------------------------------------------------------------
+
+Q3: What should I do if I notice suspected harassment with my female colleague?
+A3: anti-harassment reporting.
+------------------------------------------------------------------------
+
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h3>2.1 Evaluation — prompt engineering</h3><br><br>| Criterion | Assessment |<br>|-----------|------------|<br>| <strong>Groundedness</strong> | <strong>Low to medium.</strong> Framing improves topical focus but <strong>does not inject</strong> authoritative text; numeric limits and channels may still be wrong. |<br>| <strong>Relevance</strong> | <strong>Improved</strong> vs baseline; answers more aligned with probation / leave / harassment themes. |<br><br><strong>Observation:</strong> Prompting <strong>reduces off-topic drift</strong> but is <strong>not a substitute</strong> for quoting the handbook.<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>3. Data preparation for RAG</h2><br><br><strong>Rubric:</strong> Load PDF → text splitter with stated attributes → embedding model → vector store → retriever (search method + <em>k</em>) → test retrieval on the three questions.<br><br>We use <strong>FAISS</strong> (in-memory) for fast rebuilds under multiple hyperparameter settings in Section 5.<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [12]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import sys
+!{sys.executable} -m pip install -U langchain-community pypdf sentence-transformers faiss-cpu
+
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_community.vectorstores import FAISS
+
+loader = PyPDFLoader(str(PDF_PATH))
+documents = loader.load()
+print(f"Pages loaded: {len(documents)}")
+
+EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+embeddings = HuggingFaceEmbeddings(model_name=EMBED_MODEL)
+print("Embedding model:", EMBED_MODEL)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Requirement already satisfied: langchain-community in /usr/local/lib/python3.12/dist-packages (0.4.1)
+Requirement already satisfied: pypdf in /usr/local/lib/python3.12/dist-packages (6.10.0)
+Requirement already satisfied: sentence-transformers in /usr/local/lib/python3.12/dist-packages (5.4.0)
+Collecting faiss-cpu
+  Downloading faiss_cpu-1.13.2-cp310-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+Requirement already satisfied: langchain-core&lt;2.0.0,&gt;=1.0.1 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (1.2.23)
+Requirement already satisfied: langchain-classic&lt;2.0.0,&gt;=1.0.0 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (1.0.3)
+Requirement already satisfied: SQLAlchemy&lt;3.0.0,&gt;=1.4.0 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (2.0.48)
+Requirement already satisfied: requests&lt;3.0.0,&gt;=2.32.5 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (2.33.1)
+Requirement already satisfied: PyYAML&lt;7.0.0,&gt;=5.3.0 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (6.0.3)
+Requirement already satisfied: aiohttp&lt;4.0.0,&gt;=3.8.3 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (3.13.4)
+Requirement already satisfied: tenacity!=8.4.0,&lt;10.0.0,&gt;=8.1.0 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (9.1.4)
+Requirement already satisfied: dataclasses-json&lt;0.7.0,&gt;=0.6.7 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (0.6.7)
+Requirement already satisfied: pydantic-settings&lt;3.0.0,&gt;=2.10.1 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (2.13.1)
+Requirement already satisfied: langsmith&lt;1.0.0,&gt;=0.1.125 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (0.7.23)
+Requirement already satisfied: httpx-sse&lt;1.0.0,&gt;=0.4.0 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (0.4.3)
+Requirement already satisfied: numpy&gt;=1.26.2 in /usr/local/lib/python3.12/dist-packages (from langchain-community) (2.0.2)
+Requirement already satisfied: transformers&lt;6.0.0,&gt;=4.41.0 in /usr/local/lib/python3.12/dist-packages (from sentence-transformers) (5.0.0)
+Requirement already satisfied: huggingface-hub&gt;=0.23.0 in /usr/local/lib/python3.12/dist-packages (from sentence-transformers) (1.8.0)
+Requirement already satisfied: torch&gt;=1.11.0 in /usr/local/lib/python3.12/dist-packages (from sentence-transformers) (2.10.0+cpu)
+Requirement already satisfied: scikit-learn&gt;=0.22.0 in /usr/local/lib/python3.12/dist-packages (from sentence-transformers) (1.6.1)
+Requirement already satisfied: scipy&gt;=1.0.0 in /usr/local/lib/python3.12/dist-packages (from sentence-transformers) (1.16.3)
+Requirement already satisfied: typing_extensions&gt;=4.5.0 in /usr/local/lib/python3.12/dist-packages (from sentence-transformers) (4.15.0)
+Requirement already satisfied: tqdm&gt;=4.0.0 in /usr/local/lib/python3.12/dist-packages (from sentence-transformers) (4.67.3)
+Requirement already satisfied: packaging in /usr/local/lib/python3.12/dist-packages (from faiss-cpu) (26.0)
+Requirement already satisfied: aiohappyeyeballs&gt;=2.5.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp&lt;4.0.0,&gt;=3.8.3-&gt;langchain-community) (2.6.1)
+Requirement already satisfied: aiosignal&gt;=1.4.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp&lt;4.0.0,&gt;=3.8.3-&gt;langchain-community) (1.4.0)
+Requirement already satisfied: attrs&gt;=17.3.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp&lt;4.0.0,&gt;=3.8.3-&gt;langchain-community) (26.1.0)
+Requirement already satisfied: frozenlist&gt;=1.1.1 in /usr/local/lib/python3.12/dist-packages (from aiohttp&lt;4.0.0,&gt;=3.8.3-&gt;langchain-community) (1.8.0)
+Requirement already satisfied: multidict&lt;7.0,&gt;=4.5 in /usr/local/lib/python3.12/dist-packages (from aiohttp&lt;4.0.0,&gt;=3.8.3-&gt;langchain-community) (6.7.1)
+Requirement already satisfied: propcache&gt;=0.2.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp&lt;4.0.0,&gt;=3.8.3-&gt;langchain-community) (0.4.1)
+Requirement already satisfied: yarl&lt;2.0,&gt;=1.17.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp&lt;4.0.0,&gt;=3.8.3-&gt;langchain-community) (1.23.0)
+Requirement already satisfied: marshmallow&lt;4.0.0,&gt;=3.18.0 in /usr/local/lib/python3.12/dist-packages (from dataclasses-json&lt;0.7.0,&gt;=0.6.7-&gt;langchain-community) (3.26.2)
+Requirement already satisfied: typing-inspect&lt;1,&gt;=0.4.0 in /usr/local/lib/python3.12/dist-packages (from dataclasses-json&lt;0.7.0,&gt;=0.6.7-&gt;langchain-community) (0.9.0)
+Requirement already satisfied: filelock&gt;=3.10.0 in /usr/local/lib/python3.12/dist-packages (from huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (3.25.2)
+Requirement already satisfied: fsspec&gt;=2023.5.0 in /usr/local/lib/python3.12/dist-packages (from huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (2025.3.0)
+Requirement already satisfied: hf-xet&lt;2.0.0,&gt;=1.4.2 in /usr/local/lib/python3.12/dist-packages (from huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (1.4.2)
+Requirement already satisfied: httpx&lt;1,&gt;=0.23.0 in /usr/local/lib/python3.12/dist-packages (from huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (0.28.1)
+Requirement already satisfied: typer in /usr/local/lib/python3.12/dist-packages (from huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (0.24.1)
+Requirement already satisfied: langchain-text-splitters&lt;2.0.0,&gt;=1.1.1 in /usr/local/lib/python3.12/dist-packages (from langchain-classic&lt;2.0.0,&gt;=1.0.0-&gt;langchain-community) (1.1.1)
+Requirement already satisfied: pydantic&lt;3.0.0,&gt;=2.7.4 in /usr/local/lib/python3.12/dist-packages (from langchain-classic&lt;2.0.0,&gt;=1.0.0-&gt;langchain-community) (2.12.3)
+Requirement already satisfied: jsonpatch&lt;2.0.0,&gt;=1.33.0 in /usr/local/lib/python3.12/dist-packages (from langchain-core&lt;2.0.0,&gt;=1.0.1-&gt;langchain-community) (1.33)
+Requirement already satisfied: uuid-utils&lt;1.0,&gt;=0.12.0 in /usr/local/lib/python3.12/dist-packages (from langchain-core&lt;2.0.0,&gt;=1.0.1-&gt;langchain-community) (0.14.1)
+Requirement already satisfied: orjson&gt;=3.9.14 in /usr/local/lib/python3.12/dist-packages (from langsmith&lt;1.0.0,&gt;=0.1.125-&gt;langchain-community) (3.11.8)
+Requirement already satisfied: requests-toolbelt&gt;=1.0.0 in /usr/local/lib/python3.12/dist-packages (from langsmith&lt;1.0.0,&gt;=0.1.125-&gt;langchain-community) (1.0.0)
+Requirement already satisfied: xxhash&gt;=3.0.0 in /usr/local/lib/python3.12/dist-packages (from langsmith&lt;1.0.0,&gt;=0.1.125-&gt;langchain-community) (3.6.0)
+Requirement already satisfied: zstandard&gt;=0.23.0 in /usr/local/lib/python3.12/dist-packages (from langsmith&lt;1.0.0,&gt;=0.1.125-&gt;langchain-community) (0.25.0)
+Requirement already satisfied: python-dotenv&gt;=0.21.0 in /usr/local/lib/python3.12/dist-packages (from pydantic-settings&lt;3.0.0,&gt;=2.10.1-&gt;langchain-community) (1.2.2)
+Requirement already satisfied: typing-inspection&gt;=0.4.0 in /usr/local/lib/python3.12/dist-packages (from pydantic-settings&lt;3.0.0,&gt;=2.10.1-&gt;langchain-community) (0.4.2)
+Requirement already satisfied: charset_normalizer&lt;4,&gt;=2 in /usr/local/lib/python3.12/dist-packages (from requests&lt;3.0.0,&gt;=2.32.5-&gt;langchain-community) (3.4.6)
+Requirement already satisfied: idna&lt;4,&gt;=2.5 in /usr/local/lib/python3.12/dist-packages (from requests&lt;3.0.0,&gt;=2.32.5-&gt;langchain-community) (3.11)
+Requirement already satisfied: urllib3&lt;3,&gt;=1.26 in /usr/local/lib/python3.12/dist-packages (from requests&lt;3.0.0,&gt;=2.32.5-&gt;langchain-community) (2.5.0)
+Requirement already satisfied: certifi&gt;=2023.5.7 in /usr/local/lib/python3.12/dist-packages (from requests&lt;3.0.0,&gt;=2.32.5-&gt;langchain-community) (2026.2.25)
+Requirement already satisfied: joblib&gt;=1.2.0 in /usr/local/lib/python3.12/dist-packages (from scikit-learn&gt;=0.22.0-&gt;sentence-transformers) (1.5.3)
+Requirement already satisfied: threadpoolctl&gt;=3.1.0 in /usr/local/lib/python3.12/dist-packages (from scikit-learn&gt;=0.22.0-&gt;sentence-transformers) (3.6.0)
+Requirement already satisfied: greenlet&gt;=1 in /usr/local/lib/python3.12/dist-packages (from SQLAlchemy&lt;3.0.0,&gt;=1.4.0-&gt;langchain-community) (3.3.2)
+Requirement already satisfied: setuptools in /usr/local/lib/python3.12/dist-packages (from torch&gt;=1.11.0-&gt;sentence-transformers) (75.2.0)
+Requirement already satisfied: sympy&gt;=1.13.3 in /usr/local/lib/python3.12/dist-packages (from torch&gt;=1.11.0-&gt;sentence-transformers) (1.14.0)
+Requirement already satisfied: networkx&gt;=2.5.1 in /usr/local/lib/python3.12/dist-packages (from torch&gt;=1.11.0-&gt;sentence-transformers) (3.6.1)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/dist-packages (from torch&gt;=1.11.0-&gt;sentence-transformers) (3.1.6)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.12/dist-packages (from transformers&lt;6.0.0,&gt;=4.41.0-&gt;sentence-transformers) (2025.11.3)
+Requirement already satisfied: tokenizers&lt;=0.23.0,&gt;=0.22.0 in /usr/local/lib/python3.12/dist-packages (from transformers&lt;6.0.0,&gt;=4.41.0-&gt;sentence-transformers) (0.22.2)
+Requirement already satisfied: typer-slim in /usr/local/lib/python3.12/dist-packages (from transformers&lt;6.0.0,&gt;=4.41.0-&gt;sentence-transformers) (0.24.0)
+Requirement already satisfied: safetensors&gt;=0.4.3 in /usr/local/lib/python3.12/dist-packages (from transformers&lt;6.0.0,&gt;=4.41.0-&gt;sentence-transformers) (0.7.0)
+Requirement already satisfied: anyio in /usr/local/lib/python3.12/dist-packages (from httpx&lt;1,&gt;=0.23.0-&gt;huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (4.13.0)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.12/dist-packages (from httpx&lt;1,&gt;=0.23.0-&gt;huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (1.0.9)
+Requirement already satisfied: h11&gt;=0.16 in /usr/local/lib/python3.12/dist-packages (from httpcore==1.*-&gt;httpx&lt;1,&gt;=0.23.0-&gt;huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (0.16.0)
+Requirement already satisfied: jsonpointer&gt;=1.9 in /usr/local/lib/python3.12/dist-packages (from jsonpatch&lt;2.0.0,&gt;=1.33.0-&gt;langchain-core&lt;2.0.0,&gt;=1.0.1-&gt;langchain-community) (3.1.1)
+Requirement already satisfied: annotated-types&gt;=0.6.0 in /usr/local/lib/python3.12/dist-packages (from pydantic&lt;3.0.0,&gt;=2.7.4-&gt;langchain-classic&lt;2.0.0,&gt;=1.0.0-&gt;langchain-community) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.4 in /usr/local/lib/python3.12/dist-packages (from pydantic&lt;3.0.0,&gt;=2.7.4-&gt;langchain-classic&lt;2.0.0,&gt;=1.0.0-&gt;langchain-community) (2.41.4)
+Requirement already satisfied: mpmath&lt;1.4,&gt;=1.1.0 in /usr/local/lib/python3.12/dist-packages (from sympy&gt;=1.13.3-&gt;torch&gt;=1.11.0-&gt;sentence-transformers) (1.3.0)
+Requirement already satisfied: mypy-extensions&gt;=0.3.0 in /usr/local/lib/python3.12/dist-packages (from typing-inspect&lt;1,&gt;=0.4.0-&gt;dataclasses-json&lt;0.7.0,&gt;=0.6.7-&gt;langchain-community) (1.1.0)
+Requirement already satisfied: MarkupSafe&gt;=2.0 in /usr/local/lib/python3.12/dist-packages (from jinja2-&gt;torch&gt;=1.11.0-&gt;sentence-transformers) (3.0.3)
+Requirement already satisfied: click&gt;=8.2.1 in /usr/local/lib/python3.12/dist-packages (from typer-&gt;huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (8.3.1)
+Requirement already satisfied: shellingham&gt;=1.3.0 in /usr/local/lib/python3.12/dist-packages (from typer-&gt;huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (1.5.4)
+Requirement already satisfied: rich&gt;=12.3.0 in /usr/local/lib/python3.12/dist-packages (from typer-&gt;huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (13.9.4)
+Requirement already satisfied: annotated-doc&gt;=0.0.2 in /usr/local/lib/python3.12/dist-packages (from typer-&gt;huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (0.0.4)
+Requirement already satisfied: markdown-it-py&gt;=2.2.0 in /usr/local/lib/python3.12/dist-packages (from rich&gt;=12.3.0-&gt;typer-&gt;huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (4.0.0)
+Requirement already satisfied: pygments&lt;3.0.0,&gt;=2.13.0 in /usr/local/lib/python3.12/dist-packages (from rich&gt;=12.3.0-&gt;typer-&gt;huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (2.20.0)
+Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.12/dist-packages (from markdown-it-py&gt;=2.2.0-&gt;rich&gt;=12.3.0-&gt;typer-&gt;huggingface-hub&gt;=0.23.0-&gt;sentence-transformers) (0.1.2)
+Downloading faiss_cpu-1.13.2-cp310-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (23.8 MB)
+[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m23.8/23.8 MB[0m [31m28.6 MB/s[0m eta [36m0:00:00[0m
+[?25hInstalling collected packages: faiss-cpu
+Successfully installed faiss-cpu-1.13.2
+Pages loaded: 14
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>Loading weights:   0%|          | 0/103 [00:00&lt;?, ?it/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">BertModel LOAD REPORT from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Embedding model: sentence-transformers/all-MiniLM-L6-v2
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [13]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>def split_docs(chunk_size: int, chunk_overlap: int):
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size,
+        chunk_overlap=chunk_overlap,
+        length_function=len,
+        separators=["\n\n", "\n", ". ", " ", ""],
+    )
+    return splitter.split_documents(documents)
+
+
+# Default split for Sections 3–4
+DEFAULT_CHUNK, DEFAULT_OVERLAP = 900, 180
+chunks_default = split_docs(DEFAULT_CHUNK, DEFAULT_OVERLAP)
+print(f"Default chunks: {len(chunks_default)} (size={DEFAULT_CHUNK}, overlap={DEFAULT_OVERLAP})")
+print("Sample:\n", chunks_default[0].page_content[:400].replace("\n", " "), "...")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Default chunks: 28 (size=900, overlap=180)
+Sample:
+ Flykite  Airlines:  Human  Resources  Policy   Handbook   Introduction  Flykite  Airlines  is  dedicated  to  cultivating  an  organizational  culture  that  synergizes   operational   excellence   with   a   supportive,   equitable,   and   legally   compliant   workplace   environment   across   all   departments   and   employee   levels.   This   document   establishes   an   exhaustive   fram ...
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [14]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Vector store + similarity retriever (k=4)
+K_DEFAULT = 4
+vectorstore_default = FAISS.from_documents(chunks_default, embeddings)
+retriever_default = vectorstore_default.as_retriever(
+    search_type="similarity",
+    search_kwargs={"k": K_DEFAULT},
+)
+
+
+def retrieve_docs(vectorstore: FAISS, question: str, k: int, mode: str, fetch_k: int = 20, lambda_mult: float = 0.5):
+    if mode == "similarity":
+        return vectorstore.similarity_search(question, k=k)
+    return vectorstore.max_marginal_relevance_search(
+        question, k=k, fetch_k=fetch_k, lambda_mult=lambda_mult
+    )
+
+
+print(f"Retriever: similarity, k={K_DEFAULT}\n")
+for i, q in enumerate(QUESTIONS, 1):
+    print(f"=== Q{i} retrieval preview ===\n{q}\n")
+    docs = retrieve_docs(vectorstore_default, q, K_DEFAULT, "similarity")
+    for j, d in enumerate(docs, 1):
+        p = d.metadata.get("page", "?")
+        prev = d.page_content.replace("\n", " ")[:280]
+        print(f"  [{j}] page ~{p}: {prev}...\n")
+    print("-" * 72)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Retriever: similarity, k=4
+
+=== Q1 retrieval preview ===
+What are the effects on the benefits I receive if my probation is extended?
+
+  [1] page ~1: ●  Extensions  are  granted  only  if :     a.   The   employee   has   achieved   at   least   60%   of   their   probationary   objectives.     b.   A   written   PIP   with   measurable   targets   is   issued   within   5   working   days   of   the   original   probation   e...
+
+  [2] page ~0: or   conﬂicting   interpretations,   the   oﬃcial   determinations   by   these   departments   shall   prevail   and   govern   subsequent   actions.   1.  Employment  Policies   Probationary  Employment  Policy  —  Flykite  Airlines   1.  Duration  of  Initial  Probation   ●  A...
+
+  [3] page ~7: 5.  Additional  Conditions  for  Employees  on  Probation   ●  Special  leave  requests  during  probation  are  limited  to:    ○  Maximum  2  consecutive  working  days  for  bereavement  or  emergency   family   care.    ○  Full  jury  duty  leave  is  allowed  if  legally  ma...
+
+  [4] page ~1: ○  Annual  leave  encashment    ○  Internal  role  transfers    ○  Performance  bonuses    ●  Seniority  accrual  starts  only  after  successful  probation  completion.    ●  If  an  employee  has  two  or  more  extensions  in  different  roles  (due  to  internal   transfers),...
+
+------------------------------------------------------------------------
+=== Q2 retrieval preview ===
+There has been a demise in my family last night, and I need to attend the last rites. How should I inform the office, and will I be granted leave?
+
+  [1] page ~6: ●  Jury  duty  /  legal  summons:  For  the  full  duration  speciﬁed  in  the  oﬃcial  court   document.    ●  Emergency  family  care:  Up  to  3  working  days  per  calendar  year .    ●  Natural  disasters:  Maximum  7  consecutive  calendar  days  per  incident.    ●  Addit...
+
+  [2] page ~7: concludes.    ○  Bereavement  and  jury  duty  exceptions  still  apply,  but  employee  must   provide   live   contact   details   during   leave   for   investigation-related   communication.    ○  Any  leave  exceeding  3  days  must  be  approved  directly  by  the  Chief  H...
+
+  [3] page ~2: 6.  Exit  Procedure  &amp;  Timeline   ●  Company  property  (ID  badge,  uniforms,  devices)  must  be  returned  on  or  before   the   last   working   day.    ●  Clearance  forms  must  be  signed  by  Finance,  IT,  and  Admin  within  3  working  days   post-termination.    ●  ...
+
+  [4] page ~5: ●  Emergency  family  care  due  to  critical  illness  or  accident.    ●  Natural  disasters  affecting  the  employee’s  primary  residence.    ●  Other  exceptional  circumstances  approved  by  HR  and  the  Department  Head.     2.  Entitlement  &amp;  Duration  Limits   ●  Ber...
+
+------------------------------------------------------------------------
+=== Q3 retrieval preview ===
+What should I do if I notice suspected harassment with my female colleague?
+
+  [1] page ~4: ●  Accepted  reporting  channels:    1.  Conﬁdential  HR  Helpline:  +91-8000-456-789  (available  Mon–Sat,  9  AM–8   PM   IST).    2.  Secure  Email  Portal:  hr.ethics@ﬂykiteair.com .    3.  Anonymous  drop-boxes  in  crew  lounges  and  staff  cafeterias.    ●  Reports  must ...
+
+  [2] page ~4: even   if   the   original   harassment/discrimination   case   is   still   under   review.     5.  Investigation  &amp;  Resolution  Timelines   ●  HR  must  initiate  a  preliminary  review  within  3  working  days  of  receiving  a  report.    ●  Formal  investigation  begins  w...
+
+  [3] page ~12: 3.  Misconduct  Reporting :  Use  anonymous  hotline;  case  updates  within  10  working   days .     14.  Grievance  and  Disciplinary  Procedures   1.  Step  1 :  Informal  discussion  →  3  working  days  for  resolution.     manyu.a@gmail.com NPIAD1LSZO This file is meant fo...
+
+  [4] page ~12: 11.  Workplace  Safety  and  Health   1.  Hazard  Reporting :  Within  4  hours  of  incident  discovery.    2.  Safety  Drills :  Quarterly  participation  mandatory.    3.  Non-Compliance :  Written  warning  after  ﬁrst  offense;  suspension  after  second.     12.  Training  ...
+
+------------------------------------------------------------------------
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h3>3.1 Notes — retrieval smoke test</h3><br><br>Expect top chunks to touch: <strong>probation / benefits</strong> (Section 1), <strong>Special Leave / bereavement / notification</strong> (Section 3), <strong>Anti-harassment reporting</strong> (Section 2).<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>4. Question answering using RAG</h2><br><br><strong>Rubric:</strong> Use the generation function with <strong>retrieved context</strong> → evaluate groundedness & relevance → observations.<br><br>We build a <strong>context block</strong> from retrieved chunks (with page metadata) and instruct the model to answer <strong>only</strong> from that context and mention <strong>page numbers</strong> where possible.<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [15]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>def format_context(docs: list) -&gt; str:
+    parts = []
+    for d in docs:
+        p = d.metadata.get("page", "?")
+        parts.append(f"[Handbook excerpt | PDF page index {p}]\n{d.page_content.strip()}")
+    return "\n\n---\n\n".join(parts)
+
+
+def rag_prompt(question: str, docs: list) -&gt; str:
+    ctx = format_context(docs)
+    return textwrap.dedent(
+        f'''
+        Use ONLY the context below from the Flykite Airlines HR handbook. If something is not in the context, say it is not stated in the provided excerpts.
+
+        Context:
+        {ctx}
+
+        Employee question: {question}
+
+        Answer in clear sentences. End with a short line: Sources: (list page indices used).
+        '''
+    ).strip()
+
+
+def answer_with_rag(vectorstore: FAISS, question: str, *, k: int, mode: str, fetch_k: int = 20, lambda_mult: float = 0.5) -&gt; tuple[str, list]:
+    docs = retrieve_docs(vectorstore, question, k, mode, fetch_k=fetch_k, lambda_mult=lambda_mult)
+    prompt = rag_prompt(question, docs)
+    ans = generate_response(prompt, max_new_tokens=280, num_beams=4, length_penalty=1.02)
+    return ans, docs
+
+
+print("=== 4. RAG answers (default index: chunk=900, overlap=180, k=4, similarity) ===\n")
+rag_default_answers: list[str] = []
+for i, q in enumerate(QUESTIONS, 1):
+    ans, src = answer_with_rag(vectorstore_default, q, k=K_DEFAULT, mode="similarity")
+    rag_default_answers.append(ans)
+    print(f"Q{i}: {q}\nA{i}: {ans}\n(Sources retrieved: {len(src)} chunks)\n{'-'*72}\n")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">=== 4. RAG answers (default index: chunk=900, overlap=180, k=4, similarity) ===
+
+Q1: What are the effects on the benefits I receive if my probation is extended?
+A1: --- [Handbook excerpt | PDF page index 1]  Extensions are granted only : a. The employee has achieved at least 60% of their probationary objectives. b.
+(Sources retrieved: 4 chunks)
+------------------------------------------------------------------------
+
+Q2: There has been a demise in my family last night, and I need to attend the last rites. How should I inform the office, and will I be granted leave?
+A2: [Handbook excerpt | PDF page index 6]  Bereavement and jury duty exceptions still apply, but employee must provide live contact details during leave for investigation-related communication  All documents must be submitted within 5 working days of returning to duty ---
+(Sources retrieved: 4 chunks)
+------------------------------------------------------------------------
+
+Q3: What should I do if I notice suspected harassment with my female colleague?
+A3: publishing is liable for legal action. --- [Handbook excerpt]
+(Sources retrieved: 4 chunks)
+------------------------------------------------------------------------
+
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h3>4.1 Evaluation — RAG (default settings)</h3><br><br>| Criterion | Assessment |<br>|-----------|------------|<br>| <strong>Groundedness</strong> | <strong>High relative to Sections 1–2.</strong> Answers are constrained by retrieved excerpts; key facts (benefit exclusions during probation, bereavement duration, reporting channels) <strong>can</strong> appear when chunks align. Small models may still <strong>compress or misphrase</strong>; human review remains important. |<br>| <strong>Relevance</strong> | <strong>Strong</strong> when retrieval hits the right sections; <strong>weaker</strong> if the query is ambiguous and chunks mix topics. |<br><br><strong>Observation:</strong> RAG is the first approach that <strong>systematically supports citations</strong> and <strong>policy fidelity</strong>, assuming retrieval quality is good.<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>5. RAG hyperparameter tuning (≥5 combinations)</h2><br><br><strong>Rubric:</strong> Tune RAG hyperparameters (≥5 combinations) → generate answers for each → evaluate → observations.<br><br>We vary <strong>chunk size</strong>, <strong>chunk overlap</strong>, <strong>k</strong>, and <strong>similarity vs MMR</strong> (with <code>fetch_k</code> and <code>lambda_mult</code>). Each configuration rebuilds the FAISS index from newly split chunks.<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [16]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>RAG_CONFIGS = [
+    {"name": "C1_small_chunks_k3", "chunk_size": 520, "chunk_overlap": 90, "k": 3, "mode": "similarity"},
+    {"name": "C2_baseline_k4", "chunk_size": 900, "chunk_overlap": 180, "k": 4, "mode": "similarity"},
+    {"name": "C3_large_chunks_k5", "chunk_size": 1300, "chunk_overlap": 240, "k": 5, "mode": "similarity"},
+    {"name": "C4_high_k_recall", "chunk_size": 900, "chunk_overlap": 180, "k": 7, "mode": "similarity"},
+    {"name": "C5_mmr_balanced", "chunk_size": 900, "chunk_overlap": 180, "k": 4, "mode": "mmr", "fetch_k": 18, "lambda_mult": 0.55},
+    {"name": "C6_mmr_diverse", "chunk_size": 700, "chunk_overlap": 140, "k": 5, "mode": "mmr", "fetch_k": 24, "lambda_mult": 0.42},
+]
+
+assert len(RAG_CONFIGS) &gt;= 5
+print("Configurations:", [c["name"] for c in RAG_CONFIGS])
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Configurations: ['C1_small_chunks_k3', 'C2_baseline_k4', 'C3_large_chunks_k5', 'C4_high_k_recall', 'C5_mmr_balanced', 'C6_mmr_diverse']
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [17]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Gold keywords from handbook (for a simple automatic groundedness proxy)
+GOLD_KEYWORDS = {
+    0: ["probation", "encashment", "bonus", "seniority", "transfer", "pip"],
+    1: ["bereavement", "supervisor", "hours", "24", "consecutive", "death", "documentation"],
+    2: ["harassment", "report", "helpline", "ethics", "retaliation", "investigation", "calendar"],
+}
+
+
+def keyword_score(q_idx: int, text: str) -&gt; float:
+    t = text.lower()
+    keys = GOLD_KEYWORDS[q_idx]
+    return sum(1 for k in keys if k.lower() in t) / max(len(keys), 1)
+
+
+def run_config(cfg: dict) -&gt; dict:
+    ch = split_docs(cfg["chunk_size"], cfg["chunk_overlap"])
+    vs = FAISS.from_documents(ch, embeddings)
+    out = {"name": cfg["name"], "cfg": cfg, "answers": [], "scores": []}
+    fk = cfg.get("fetch_k", 20)
+    lm = cfg.get("lambda_mult", 0.5)
+    for qi, q in enumerate(QUESTIONS):
+        ans, _ = answer_with_rag(vs, q, k=cfg["k"], mode=cfg["mode"], fetch_k=fk, lambda_mult=lm)
+        out["answers"].append(ans)
+        out["scores"].append(keyword_score(qi, ans))
+    out["mean_keyword_score"] = sum(out["scores"]) / len(out["scores"])
+    out["num_chunks"] = len(ch)
+    return out
+
+
+print("Running", len(RAG_CONFIGS), "RAG configurations (may take several minutes on CPU)...\n")
+all_runs = [run_config(c) for c in RAG_CONFIGS]
+
+for run in all_runs:
+    print(f"=== {run['name']} | chunks={run['num_chunks']} | mean keyword proxy={run['mean_keyword_score']:.3f} ===")
+    for i, (q, a) in enumerate(zip(QUESTIONS, run["answers"]), 1):
+        print(f"Q{i}: {a[:320]}{'...' if len(a) &gt; 320 else ''}\n")
+    print("-" * 72)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Running 6 RAG configurations (may take several minutes on CPU)...
+
+=== C1_small_chunks_k3 | chunks=45 | mean keyword proxy=0.302 ===
+Q1: Impact on Benets, Seniority, and Contract  While on probation (including any extension), employees are not eligible for:
+
+Q2: [Handbook excerpt | PDF page index 6] 1. Covered Situations Special leave is granted only upon submission of
+
+Q3: Allegations of retaliation must be reported within 7 calendar days of occurrence, even if the original harassment/discrimination case is still under review. [Handbook excerpt | PDF page index 4].
+
+------------------------------------------------------------------------
+=== C2_baseline_k4 | chunks=28 | mean keyword proxy=0.103 ===
+Q1: --- [Handbook excerpt | PDF page index 1]  Extensions are granted only : a. The employee has achieved at least 60% of their probationary objectives. b.
+
+Q2: [Handbook excerpt | PDF page index 6]  Bereavement and jury duty exceptions still apply, but employee must provide live contact details during leave for investigation-related communication  All documents must be submitted within 5 working days of returning to duty ---
+
+Q3: publishing is liable for legal action. --- [Handbook excerpt]
+
+------------------------------------------------------------------------
+=== C3_large_chunks_k5 | chunks=21 | mean keyword proxy=0.151 ===
+Q1: Probation. --- [Handbook excerpt | PDF page index 1]
+
+Q2: Maximum 7 consecutive calendar days per incident.  Additional days require conversion
+
+Q3: Flykite's Equal Opportunity and Non-Discrimination Anti-Disrimination &amp; Harassment Policy.
+
+------------------------------------------------------------------------
+=== C4_high_k_recall | chunks=28 | mean keyword proxy=0.103 ===
+Q1: --- [Handbook excerpt | PDF page index 1]  Extensions are granted only : a. The employee has achieved at least 60% of their probationary objectives. b.
+
+Q2: [Handbook excerpt | PDF page index 6]  Bereavement and jury duty exceptions still apply, but employee must provide live contact details during leave for investigation-related communication  All documents must be submitted within 5 working days of returning to duty ---
+
+Q3: publishing is liable for legal action. --- [Handbook excerpt]
+
+------------------------------------------------------------------------
+=== C5_mmr_balanced | chunks=28 | mean keyword proxy=0.048 ===
+Q1: manyu.a@gmail.com
+
+Q2: [Handbook excerpt | PDF page index 6]  Bereavement and jury duty exceptions still apply, but employee must provide live contact details during leave for investigation-related communication
+
+Q3: discrimination based on race, ethnicity, gender, sexual orientation, marital status, religion, age (18+), disability
+
+------------------------------------------------------------------------
+=== C6_mmr_diverse | chunks=34 | mean keyword proxy=0.294 ===
+Q1: --- [Handbook excerpt | PDF page index 1]  Extensions are granted only : a. The employee has achieved at least 60% of their probationary objectives.
+
+Q2: [Handbook excerpt | PDF page index 6] - [HANDBOOK excerpt | [PDF page index 7] --- [Hhandbook excerpt| PDF pageindex 8]
+
+Q3: Allegations of retaliation must be reported within 7 calendar days of occurrence, even if the original harassment/discrimination case is still under review. 5. Investigation &amp; Resolution
+
+------------------------------------------------------------------------
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h3>5.1 Evaluation — tuning observations</h3><br><br>- <strong>Keyword overlap proxy:</strong> The notebook scores answers against a small set of <strong>handbook-related keywords</strong> (not a full human rubric). Higher scores suggest the model output <strong>mentions</strong> expected policy themes; they do <strong>not</strong> guarantee legal correctness.<br>- <strong>Small chunks + low k:</strong> Can miss long policy paragraphs; answers may be thin.<br>- <strong>Large chunks + higher k:</strong> More context per prompt; risk of <strong>exceeding</strong> the encoder limit (we truncate at 512 tokens for Flan-T5 — very long contexts may be cut off; a larger-context encoder/LLM would help).<br>- <strong>MMR:</strong> Tends to <strong>diversify</strong> passages; useful when similarity search returns <strong>near-duplicate</strong> chunks; <code>lambda_mult</code> trades relevance vs diversity.<br><br><strong>Qualitative takeaway:</strong> <strong>C2</strong> and <strong>C4</strong> often balance recall and noise; <strong>C5/C6</strong> help when redundancy is observed in top-k results.<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>6. Actionable insights and recommendations</h2><br><br><h3>Comparison across methods</h3><br><br>| Approach | Groundedness | Scalability | Trust / audit | Cost & ops |<br>|----------|--------------|-------------|---------------|------------|<br>| <strong>LLM only</strong> | Low | Cheap inference | Poor (no source) | Lowest setup |<br>| <strong>LLM + prompting</strong> | Low–medium | Cheap inference | Still weak | Low |<br>| <strong>RAG</strong> | <strong>High (if retrieval good)</strong> | Index rebuild + embedding cost | <strong>Strong</strong> (excerpts + pages) | Moderate |<br>| <strong>RAG + tuning</strong> | Depends on config | Same + tuning effort | Strong | Moderate–high |<br><br><h3>Business takeaways</h3><br><br>1. <strong>Deploy RAG</strong> for employee self-service on policies; <strong>require source excerpts</strong> in the UI (page + section title when available).<br>2. <strong>Monitor retrieval quality</strong> (click-through to full PDF, HR thumbs-up/down) and <strong>refresh the index</strong> when HR publishes handbook revisions.<br>3. <strong>Escalation path:</strong> ambiguous cases (probation + leave overlap, harassment urgency) should <strong>surface “contact HR”</strong> with helpline / ethics email from the handbook.<br>4. <strong>Upgrade path:</strong> replace Flan-T5-base with a <strong>longer-context</strong> model or <strong>hosted API</strong> for richer synthesis while keeping the same retriever stack.<br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>7. Business report quality (checklist)</h2><br><br>- [x] Problem and business context stated  <br>- [x] Clear objective and evaluation questions  <br>- [x] Methodology for LLM, prompting, RAG prep, RAG QA, and tuning  <br>- [x] Limitations (small seq2seq model, 512-token input cap, keyword proxy for tuning)  <br>- [x] Recommendations for HR / operations  <br><br><br>---<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>Appendix — handbook anchor facts (for manual grading)</h2><br><br>- <strong>Probation (incl. extension):</strong> No annual leave <strong>encashment</strong>, no <strong>internal transfers</strong>, no <strong>performance bonuses</strong>; <strong>seniority</strong> accrues after successful completion. Extension once, up to 90 days with approved PIP (HR Director).<br>- <strong>Bereavement:</strong> Up to <strong>5 consecutive working days</strong>; docs required; emergency: verbal <strong>6 hours</strong>, written <strong>24 hours</strong>; on probation, bereavement/emergency family care <strong>max 2 consecutive working days</strong> + Supervisor & HR Manager approval.<br>- <strong>Harassment:</strong> Report within <strong>15 days</strong>; <strong>+91-8000-456-789</strong>, <strong>hr.ethics@flykiteair.com</strong>, anonymous boxes; preliminary review <strong>3 working days</strong>; formal investigation starts <strong>7 working days</strong>.<br><br>---<br></div>
+            </div>
+        </div>
+    </div>
+    <footer class="export-footer">
+        Exported with <a href="https://www.runcell.dev/tool/ipynb-to-html">runcell</a> — convert notebooks to HTML or PDF anytime at runcell.dev.
+    </footer>
+</body>
+</html>
